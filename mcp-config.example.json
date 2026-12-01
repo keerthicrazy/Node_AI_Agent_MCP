@@ -1,0 +1,9 @@
+{
+  "_comment": "Crytonix AI Workshop - MCP with Claude. Instructor / Author: Keerthivasan. Merge 'mcpServers' into Claude Desktop's claude_desktop_config.json (Settings > Developer > Edit Config). Use the ABSOLUTE path to orders-server.js on your machine.",
+  "mcpServers": {
+    "crytonix-orders": {
+      "command": "node",
+      "args": ["E:\\Workshop\\Knexta\\AI_Workshop\\ai_mcp_claude_node\\mcp-server\\orders-server.js"]
+    }
+  }
+}

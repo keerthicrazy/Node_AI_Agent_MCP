@@ -1,0 +1,26 @@
+{
+  "name": "crytonix-mcp-claude",
+  "version": "1.0.0",
+  "description": "Crytonix AI Workshop: Claude agent + MCP client + MCP server in Node.js. Instructor / Author: Keerthivasan",
+  "author": "Keerthivasan",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node agent.js",
+    "ui": "node server.js",
+    "client": "node client-demo.js",
+    "server": "node mcp-server/orders-server.js",
+    "inspect": "npx @modelcontextprotocol/inspector node mcp-server/orders-server.js",
+    "demo": "node agent.js \"Refund please for order A1001\" && node agent.js \"Can I return order A1003?\" && node agent.js \"Refund for order A9999\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}

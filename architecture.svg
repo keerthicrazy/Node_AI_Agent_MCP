@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 950" font-family="Inter, 'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <!-- Crytonix AI Workshop - MCP with Claude (Node.js) · Instructor / Author: Keerthivasan -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b7285" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="920" height="950" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2433">MCP with Claude: architecture</text>
+  <text x="460" y="58" text-anchor="middle" font-size="13" fill="#6b7285">Crytonix AI Workshop · Instructor / Author: Keerthivasan</text>
+
+  <!-- Entry points -->
+  <rect x="40" y="88" width="200" height="76" rx="12" fill="#f1eee8" stroke="#8a8578"/>
+  <text x="140" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2433">Browser UI</text>
+  <text x="140" y="134" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#555">public/index.html</text>
+  <text x="140" y="152" text-anchor="middle" font-size="12" fill="#555">Chat + live MCP steps</text>
+
+  <rect x="330" y="88" width="260" height="76" rx="12" fill="#e7f0fb" stroke="#2f6fbf"/>
+  <text x="460" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2433">server.js · Express</text>
+  <text x="460" y="134" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#555">POST /api/chat · GET /api/info</text>
+  <text x="460" y="152" text-anchor="middle" font-size="12" fill="#555">Each step → one NDJSON line</text>
+  <line x1="240" y1="114" x2="326" y2="114" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="328" y1="140" x2="244" y2="140" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="284" y="107" text-anchor="middle" font-size="11" fill="#6b7285">question</text>
+  <text x="284" y="156" text-anchor="middle" font-size="11" fill="#6b7285">steps</text>
+
+  <rect x="40" y="300" width="175" height="66" rx="12" fill="#f1eee8" stroke="#8a8578"/>
+  <text x="127" y="327" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2433">Terminal (CLI)</text>
+  <text x="127" y="348" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#555">node agent.js "…"</text>
+  <line x1="215" y1="333" x2="276" y2="333" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- HOST -->
+  <rect x="255" y="196" width="410" height="418" rx="16" fill="none" stroke="#8a8fa3" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="270" y="216" font-size="11" font-weight="700" fill="#6b7285" letter-spacing="1">HOST · your Node.js app</text>
+  <line x1="460" y1="164" x2="460" y2="232" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="468" y="190" font-size="11" font-family="Consolas, monospace" fill="#6b7285">runAgent(question, onEvent)</text>
+
+  <!-- agent.js -->
+  <rect x="280" y="236" width="360" height="200" rx="14" fill="#eeedfc" stroke="#4f46e5"/>
+  <text x="460" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#3730a3">agent.js · runAgent()</text>
+  <rect x="380" y="272" width="170" height="38" rx="8" fill="#fff" stroke="#c9c6f2"/>
+  <text x="465" y="296" text-anchor="middle" font-size="13" fill="#1f2433"><tspan font-weight="700">1. Think</tspan> · ask Claude</text>
+  <rect x="380" y="322" width="170" height="38" rx="8" fill="#fff" stroke="#c9c6f2"/>
+  <text x="465" y="346" text-anchor="middle" font-size="13" fill="#1f2433"><tspan font-weight="700">2. Act</tspan> · callTool()</text>
+  <rect x="380" y="372" width="170" height="38" rx="8" fill="#fff" stroke="#c9c6f2"/>
+  <text x="465" y="396" text-anchor="middle" font-size="13" fill="#1f2433"><tspan font-weight="700">3. Observe</tspan> · tool_result</text>
+  <line x1="465" y1="310" x2="465" y2="319" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="465" y1="360" x2="465" y2="369" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M380 391 H352 V291 H376" fill="none" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="320" y="345" text-anchor="middle" font-size="12" fill="#6b7285">loop</text>
+  <text x="460" y="428" text-anchor="middle" font-size="12" fill="#3730a3">Stops at end_turn or MAX_STEPS = 8</text>
+
+  <!-- Claude -->
+  <rect x="715" y="250" width="175" height="70" rx="12" fill="#e5f6f0" stroke="#0f8a6a"/>
+  <text x="802" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#0b5e48">Claude API</text>
+  <text x="802" y="300" text-anchor="middle" font-size="12" fill="#555">Decides the next tool</text>
+  <line x1="550" y1="282" x2="711" y2="282" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="713" y1="300" x2="554" y2="300" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="802" y="338" text-anchor="middle" font-size="11" fill="#6b7285">→ messages + tools</text>
+  <text x="802" y="353" text-anchor="middle" font-size="11" fill="#6b7285">← text or <tspan font-family="Consolas, monospace">tool_use</tspan></text>
+  <rect x="715" y="372" width="175" height="56" rx="12" fill="#fff" stroke="#8a8fa3" stroke-dasharray="5 4"/>
+  <text x="802" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2433">mock-claude.js</text>
+  <text x="802" y="415" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#555">MOCK_LLM=true</text>
+
+  <!-- MCP client -->
+  <rect x="280" y="466" width="360" height="132" rx="14" fill="#e6f2f7" stroke="#0f6b8a"/>
+  <text x="460" y="490" text-anchor="middle" font-size="15" font-weight="700" fill="#0c4f66">mcp-client.js · MCP CLIENT</text>
+  <text x="300" y="516" font-size="12" fill="#1f2433"><tspan font-family="Consolas, monospace" font-weight="700">connect()</tspan>  start server + tools/list</text>
+  <text x="300" y="540" font-size="12" fill="#1f2433"><tspan font-family="Consolas, monospace" font-weight="700">toClaudeTools()</tspan>  MCP schema → Claude format</text>
+  <text x="300" y="564" font-size="12" fill="#1f2433"><tspan font-family="Consolas, monospace" font-weight="700">callTool()</tspan>  tools/call + unknown-tool guard</text>
+  <text x="300" y="588" font-size="12" fill="#1f2433"><tspan font-family="Consolas, monospace" font-weight="700">close()</tspan>  stop the server process</text>
+  <line x1="420" y1="436" x2="420" y2="462" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="510" y1="464" x2="510" y2="440" stroke="#6b7285" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="414" y="453" text-anchor="end" font-size="11" fill="#6b7285">name + args</text>
+  <text x="516" y="453" font-size="11" fill="#6b7285">content + isError</text>
+
+  <!-- stdio pipe -->
+  <line x1="420" y1="598" x2="420" y2="674" stroke="#0f6b8a" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="500" y1="676" x2="500" y2="602" stroke="#0f6b8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="512" y="634" font-size="12" font-weight="700" fill="#0c4f66">JSON-RPC 2.0 over stdio</text>
+  <text x="512" y="652" font-size="11" font-family="Consolas, monospace" fill="#6b7285">tools/list · tools/call · resources/read</text>
+  <text x="408" y="640" text-anchor="end" font-size="11" fill="#6b7285">child process</text>
+
+  <!-- MCP server -->
+  <rect x="110" y="680" width="590" height="180" rx="16" fill="#fbeee7" stroke="#b5562b"/>
+  <text x="405" y="705" text-anchor="middle" font-size="15" font-weight="700" fill="#7a3216">mcp-server/orders-server.js · MCP SERVER</text>
+  <rect x="130" y="720" width="178" height="58" rx="9" fill="#fff" stroke="#e7c4b2"/>
+  <text x="219" y="743" text-anchor="middle" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#1f2433">get_order_status</text>
+  <text x="219" y="764" text-anchor="middle" font-size="11" fill="#6b7285">tool · regex-checked ID</text>
+  <rect x="316" y="720" width="178" height="58" rx="9" fill="#fff" stroke="#e7c4b2"/>
+  <text x="405" y="743" text-anchor="middle" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#1f2433">get_refund_policy</text>
+  <text x="405" y="764" text-anchor="middle" font-size="11" fill="#6b7285">tool · 30-day rules</text>
+  <rect x="502" y="720" width="178" height="58" rx="9" fill="#fff" stroke="#e7c4b2"/>
+  <text x="591" y="743" text-anchor="middle" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#1f2433">create_support_ticket</text>
+  <text x="591" y="764" text-anchor="middle" font-size="11" fill="#6b7285">tool · writes tickets.jsonl</text>
+  <rect x="130" y="788" width="270" height="56" rx="9" fill="#fff" stroke="#e7c4b2"/>
+  <text x="265" y="811" text-anchor="middle" font-size="12" fill="#1f2433"><tspan font-weight="700">Resource</tspan> <tspan font-family="Consolas, monospace">policy://refund</tspan></text>
+  <text x="265" y="831" text-anchor="middle" font-size="11" fill="#6b7285">app-controlled, read-only</text>
+  <rect x="410" y="788" width="270" height="56" rx="9" fill="#fff" stroke="#e7c4b2"/>
+  <text x="545" y="811" text-anchor="middle" font-size="12" fill="#1f2433"><tspan font-weight="700">Prompt</tspan> <tspan font-family="Consolas, monospace">refund-request</tspan></text>
+  <text x="545" y="831" text-anchor="middle" font-size="11" fill="#6b7285">user-controlled template</text>
+
+  <!-- Other hosts -->
+  <rect x="730" y="700" width="165" height="96" rx="12" fill="#fff" stroke="#0f8a6a" stroke-dasharray="5 4"/>
+  <text x="812" y="724" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5e48">Other MCP hosts</text>
+  <text x="812" y="744" text-anchor="middle" font-size="11" fill="#555">Claude Desktop</text>
+  <text x="812" y="760" text-anchor="middle" font-size="11" fill="#555">Claude Code · VS Code</text>
+  <text x="812" y="782" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#6b7285">mcp-config.example.json</text>
+  <line x1="728" y1="760" x2="704" y2="760" stroke="#0f8a6a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#1f2433">
+    <rect x="70" y="902" width="14" height="14" rx="3" fill="#f1eee8" stroke="#8a8578"/><text x="90" y="914">Entry points</text>
+    <rect x="200" y="902" width="14" height="14" rx="3" fill="#eeedfc" stroke="#4f46e5"/><text x="220" y="914">Agent loop</text>
+    <rect x="315" y="902" width="14" height="14" rx="3" fill="#e5f6f0" stroke="#0f8a6a"/><text x="335" y="914">LLM (brain)</text>
+    <rect x="435" y="902" width="14" height="14" rx="3" fill="#e6f2f7" stroke="#0f6b8a"/><text x="455" y="914">MCP client</text>
+    <rect x="550" y="902" width="14" height="14" rx="3" fill="#fbeee7" stroke="#b5562b"/><text x="570" y="914">MCP server</text>
+    <rect x="665" y="902" width="14" height="14" rx="3" fill="none" stroke="#8a8fa3" stroke-dasharray="3 2"/><text x="685" y="914">Host boundary</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4YmM1OGNjOS04MzllLTRkZmEtOTBhYS1hN2ZmMjE5YTAxYTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHTZKYAQf8flLyuN2U1NpYcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMDMzOWNlOS00ZDQxLTQ5MTQtOTBiYS1lMmIyOGVhOWY1NDRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDxNNZyaQJjWMGCDotT/7SwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggdORtqhPssjjmkMxTQgn7jE8VBa+QNXfvIlyEeCpVloWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLyN1Mz+7OEuPpIFy+ucvr0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIExWDhVwamXUr+grDAJMSrJXTkfIRDM2CjR3ksHorBDgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GStiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhiYzU4Y2M5LTgzOWUtNGRmYS05MGFhLWE3ZmYyMTlhMDFhMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ4MGM5ODcyLTc2ODktNDExOC1hMjU1LTE1Y2NhYTM1YTYyZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB05G2qE+yyOOaQzFNCCfuMTxUFr5A1d+8iXIR4KlWWhaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZopkyCYtVdeKtyQUHmdcLvp9UIQqktCnll6BHG5mY0GiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9DFDdd1zYOPnU2b2UeF1v1WFFi4eOyphiQBGTEwrGK90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHdZoIZD6jsAFFBzNmxpT9pje8dQR9R3VkkxthAliSB6yqFjCGgGSRV3mm+tsyVqptoaL25djabsxUk14+5rPNE=</c2pa:manifest></metadata></svg>
